@@ -152,7 +152,7 @@ export interface OpenRouterModel {
   description: string;
 }
 
-// Gemini model selection (free-form to allow future additions without code changes)
+// Gemini analysis models. Must match GEMINI_ANALYSIS_MODELS in services/geminiModels.ts.
 export type GeminiModel =
   | 'gemini-2.5-flash-lite'
   | 'gemini-3.1-flash-lite'
@@ -162,7 +162,10 @@ export type GeminiModel =
   | 'gemini-3.5-flash-lite'
   | 'gemini-3.6-flash'
   | 'gemini-3.7-flash'
-  | 'gemini-3.8-flash';
+  | 'gemini-3.8-flash'
+  | 'gemini-4-hydrogen'
+  | 'gemini-4-neon'
+  | 'gemini-4-carbon';
 
 export type GeminiMediaResolution = 'default' | 'low';
 

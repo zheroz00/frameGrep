@@ -29,10 +29,22 @@ The Gemini `ListModels` endpoint is deliberately not used:
 - API keys with service restrictions get a 403 `API_KEY_SERVICE_BLOCKED` from it, which would leave
   the selector empty for those users.
 
-Current registry (verified against https://ai.google.dev/gemini-api/docs/models, 2026-09-15):
+Current registry (verified against https://ai.google.dev/gemini-api/docs/models, 2026-12-03):
 `gemini-2.5-flash-lite` (default), `gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`,
 `gemini-3-flash-preview`, `gemini-2.5-flash`, `gemini-3.5-flash`, `gemini-3.6-flash`,
-`gemini-3.7-flash`, `gemini-3.8-flash`.
+`gemini-3.7-flash`, `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`.
+
+Notes from the 2026-12-03 refresh:
+
+- `gemini-2.5-flash` is deprecated; Google silently routes it to `gemini-3.5-flash-lite`.
+- `gemini-2.5-flash-lite` (the default) is only served to accounts that used it before. New
+  accounts should pick another model.
+- Gemini 4 models think by default (`high` thinking level) and ignore `temperature`, so the
+  request's `temperature: 0.2` has no effect on them. Expect slower answers and more output tokens.
+- Left out on purpose: `gemini-4-argon` (deprecated, routes to Carbon from 2026-12-15),
+  `gemini-4-live` / `*-live` models (Live API only: a streaming WebSocket session built for
+  real-time voice, not `generateContent` with an uploaded file), and the Omni Flash models
+  (video generation, 131K input limit).
 
 Other hardcoded models:
 - Prompt optimization ("AI Polish" button): `gemini-3-flash-preview`.

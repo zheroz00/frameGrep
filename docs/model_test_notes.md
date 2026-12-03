@@ -42,3 +42,7 @@
 - 2 clips
 - combined the orbit and backflip into one.
 - added the landing clip. Could be usable.
+
+4 hydrogen - 2026-12-03
+- first real FPV run after adding the Gemini 4 models
+- one of the most accurate results so far
